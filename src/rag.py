@@ -31,13 +31,8 @@ def cited_sources(text, chunks):
     return [(n, chunks[n - 1]) for n in numbers if 1 <= n <= len(chunks)]
 
 
-def answer(conn, question, file_name=None):
-    chunks = search(conn, question, file_name)
-    if not chunks:
-        return NOT_FOUND, []
-
-    prompt = build_prompt(question, chunks)
-    # temperature 0 keeps answers factual and repeatable
+def complete(conn, model, prompt):
+    # temperature 0 keeps output factual and repeatable
     row = conn.cursor().execute(
         """
         SELECT AI_COMPLETE(
@@ -46,11 +41,16 @@ def answer(conn, question, file_name=None):
             model_parameters => {'temperature': 0, 'max_tokens': 800}
         )
         """,
-        (ANSWER_MODEL, prompt),
+        (model, prompt),
     ).fetchone()
-
     text = row[0]
     # With model_parameters, AI_COMPLETE returns a JSON-encoded string
-    if text.startswith('"'):
-        text = json.loads(text)
+    return json.loads(text) if text.startswith('"') else text
+
+
+def answer(conn, question, file_name=None):
+    chunks = search(conn, question, file_name)
+    if not chunks:
+        return NOT_FOUND, []
+    text = complete(conn, ANSWER_MODEL, build_prompt(question, chunks))
     return text, cited_sources(text, chunks)

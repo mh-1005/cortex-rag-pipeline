@@ -1,0 +1,11 @@
+question,expected_document,expected_answer
+"What BLEU score did the big Transformer reach on WMT 2014 English-to-German?",attention_is_all_you_need.pdf,"28.4 BLEU, more than 2 BLEU above the previous best results including ensembles."
+"Why does the Transformer need positional encodings?",attention_is_all_you_need.pdf,"The model has no recurrence or convolution, so positional encodings (sine and cosine functions of different frequencies) are added to the embeddings to give it information about token order."
+"How is a message addressed in Kafka if it has no message id?",kafka_log_processing.pdf,"By its logical offset in the log, which avoids maintaining separate index structures that map ids to message locations."
+"Why does Kafka not cache messages in its own process memory?",kafka_log_processing.pdf,"It relies on the file system page cache instead, which avoids double buffering, keeps the cache warm after a broker restart, and keeps garbage collection overhead low."
+"What two kinds of memory does the RAG model combine?",rag_paper.pdf,"A parametric memory (a pre-trained seq2seq generator such as BART) and a non-parametric memory (a dense vector index of Wikipedia accessed with a neural retriever)."
+"What is the difference between RAG-Sequence and RAG-Token?",rag_paper.pdf,"RAG-Sequence uses the same retrieved document to generate the whole output sequence, while RAG-Token can use a different retrieved document for each generated token."
+"What is bibliotechnism?",disciplined_anthropomorphism.pdf,"The view that LLMs are more like libraries than librarians: a powerful information retrieval technology, but not themselves bearers of cognitive states."
+"Why might Planet Nine be so hard to find?",disruptions_of_planet_nine_s_orbit_due_to_stellar_encounters.pdf,"Passing stars shift its orbit abruptly, while the Kuiper Belt features used to infer its location persist for hundreds of millions of years, so recent orbit shifts are undetectable and searches may look in the wrong place."
+"What is the capital of Australia?",,
+"How many moons does Planet Nine have?",,

@@ -1,4 +1,6 @@
 ANSWER_MODEL = "claude-haiku-5-5"
+# A stronger model grades answers in the evaluation
+JUDGE_MODEL = "claude-sonnet-4-5"
 
 ANSWER_PROMPT = """You answer questions using only the numbered sources below, taken from the user's documents.
 
@@ -22,3 +24,17 @@ def build_prompt(question, chunks):
         for i, chunk in enumerate(chunks, start=1)
     )
     return ANSWER_PROMPT.format(sources=sources, question=question)
+
+
+JUDGE_PROMPT = """You are grading an answer to a question about a document.
+
+Question: {question}
+Reference answer: {expected}
+Candidate answer: {candidate}
+
+Does the candidate answer state the key facts of the reference answer without contradicting it?
+Extra correct detail is fine. Reply with only YES or NO."""
+
+
+def build_judge_prompt(question, expected, candidate):
+    return JUDGE_PROMPT.format(question=question, expected=expected, candidate=candidate)
