@@ -2,3 +2,4 @@ snowflake-connector-python>=3.12
 python-dotenv>=1.0
 snowflake-core>=1.0
 streamlit>=1.40
+cryptography>=42
