@@ -1,0 +1,19 @@
+# Secrets
+.env
+keys/
+*.p8
+*.pem
+.streamlit/secrets.toml
+
+# Source documents (may be large or copyrighted)
+data/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
