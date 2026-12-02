@@ -2,7 +2,7 @@ USE ROLE DOCQA_ROLE;
 USE WAREHOUSE DOCQA_WH;
 USE SCHEMA DOCQA_DB.RAG;
 
--- AI_PARSE_DOCUMENT requires server-side encryption on internal stages
+-- Server-side encryption: Snowflake manages the keys
 CREATE STAGE IF NOT EXISTS DOCS_STAGE
     DIRECTORY = (ENABLE = TRUE)
     ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE')
