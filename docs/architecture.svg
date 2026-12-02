@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 610" role="img" aria-label="Architecture: PDFs are uploaded into a Snowflake stage; a stream and task parse and chunk new files automatically; chunks are indexed by Cortex Search; each question retrieves the top five chunks and AI_COMPLETE answers with citations. Everything except the upload client and the Streamlit app runs inside Snowflake." font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52525B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0B84B5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="610" rx="16" fill="#FFFFFF"/>
+
+  <!-- Snowflake boundary -->
+  <rect x="222" y="36" width="1196" height="512" rx="14" fill="#F5FAFD" stroke="#29B5E8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="242" y="62" font-size="11" font-weight="700" letter-spacing="1.2" fill="#0B84B5">SNOWFLAKE ACCOUNT</text>
+  <text x="30" y="62" font-size="11" font-weight="700" letter-spacing="1.2" fill="#71717A">CLIENT</text>
+
+  <!-- Lane labels -->
+  <text x="245" y="122" font-size="11" font-weight="600" letter-spacing="0.8" fill="#71717A">INGESTION  ·  AUTOMATIC AND INCREMENTAL</text>
+  <text x="245" y="352" font-size="11" font-weight="600" letter-spacing="0.8" fill="#71717A">QUERY  ·  PER QUESTION</text>
+
+  <!-- Client: upload -->
+  <rect x="30" y="150" width="150" height="76" rx="10" fill="#FFFFFF" stroke="#3F3F46" stroke-width="1.3"/>
+  <text x="105" y="178" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">PDF upload</text>
+  <text x="105" y="196" font-size="11" fill="#52525B" text-anchor="middle">upload_docs.py</text>
+  <text x="105" y="211" font-size="11" fill="#52525B" text-anchor="middle">or the app's upload box</text>
+
+  <!-- Ingestion nodes (x step 168, width 128) -->
+  <!-- 1 stage: storage -->
+  <rect x="245" y="150" width="140" height="76" rx="10" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1.3"/>
+  <text x="315" y="178" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">DOCS_STAGE</text>
+  <text x="315" y="196" font-size="11" fill="#52525B" text-anchor="middle">internal stage</text>
+  <text x="315" y="211" font-size="11" fill="#52525B" text-anchor="middle">+ directory table</text>
+
+  <!-- 2 stream: orchestration -->
+  <rect x="413" y="150" width="140" height="76" rx="10" fill="#FFF8EB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="483" y="178" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">DOCS_STREAM</text>
+  <text x="483" y="196" font-size="11" fill="#52525B" text-anchor="middle">stream on the</text>
+  <text x="483" y="211" font-size="11" fill="#52525B" text-anchor="middle">directory table</text>
+
+  <!-- 3 task: orchestration -->
+  <rect x="581" y="150" width="140" height="76" rx="10" fill="#FFF8EB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="651" y="178" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">PROCESS_NEW_DOCS</text>
+  <text x="651" y="196" font-size="11" fill="#52525B" text-anchor="middle">task, every minute</text>
+  <text x="651" y="211" font-size="11" fill="#52525B" text-anchor="middle">runs only if new</text>
+
+  <!-- 4 parse: cortex -->
+  <rect x="749" y="150" width="140" height="76" rx="10" fill="#E8F6FC" stroke="#29B5E8" stroke-width="1.3"/>
+  <text x="819" y="178" font-size="12" font-weight="600" fill="#0B5E82" text-anchor="middle">AI_PARSE_DOCUMENT</text>
+  <text x="819" y="196" font-size="11" fill="#52525B" text-anchor="middle">LAYOUT mode</text>
+  <text x="819" y="211" font-size="11" fill="#52525B" text-anchor="middle">Markdown per page</text>
+
+  <!-- 5 parsed pages: storage -->
+  <rect x="917" y="150" width="140" height="76" rx="10" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1.3"/>
+  <text x="987" y="178" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">PARSED_PAGES</text>
+  <text x="987" y="196" font-size="11" fill="#52525B" text-anchor="middle">table</text>
+  <text x="987" y="211" font-size="11" fill="#52525B" text-anchor="middle">one row per page</text>
+
+  <!-- 6 split: cortex -->
+  <rect x="1085" y="150" width="140" height="76" rx="10" fill="#E8F6FC" stroke="#29B5E8" stroke-width="1.3"/>
+  <text x="1155" y="178" font-size="12" font-weight="600" fill="#0B5E82" text-anchor="middle">SPLIT_TEXT</text>
+  <text x="1155" y="196" font-size="11" fill="#52525B" text-anchor="middle">recursive, Markdown</text>
+  <text x="1155" y="211" font-size="11" fill="#52525B" text-anchor="middle">1,500 chars / 200 overlap</text>
+
+  <!-- 7 chunks: storage -->
+  <rect x="1253" y="150" width="140" height="76" rx="10" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1.3"/>
+  <text x="1323" y="178" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">CHUNKS</text>
+  <text x="1323" y="196" font-size="11" fill="#52525B" text-anchor="middle">table</text>
+  <text x="1323" y="211" font-size="11" fill="#52525B" text-anchor="middle">text, document, page</text>
+
+  <!-- Ingestion arrows -->
+  <line x1="180" y1="188" x2="243" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="211" y="180" font-size="10.5" font-weight="600" fill="#3F3F46" text-anchor="middle">PUT</text>
+  <line x1="385" y1="188" x2="411" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="553" y1="188" x2="579" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="721" y1="188" x2="747" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="889" y1="188" x2="915" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="1057" y1="188" x2="1083" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="1225" y1="188" x2="1251" y2="188" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Index route: CHUNKS down into Cortex Search -->
+  <polyline points="1323,226 1323,294 395,294 395,378" fill="none" stroke="#0B84B5" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <rect x="742" y="282" width="270" height="24" rx="6" fill="#F5FAFD"/>
+  <text x="877" y="298" font-size="11" font-weight="600" fill="#0B84B5" text-anchor="middle">embedded and indexed · target lag 5 min</text>
+
+  <!-- Client: app -->
+  <rect x="30" y="380" width="150" height="84" rx="10" fill="#FFFFFF" stroke="#3F3F46" stroke-width="1.3"/>
+  <text x="105" y="410" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Streamlit app</text>
+  <text x="105" y="428" font-size="11" fill="#52525B" text-anchor="middle">chat with citations</text>
+  <text x="105" y="443" font-size="11" fill="#52525B" text-anchor="middle">or ask.py on the CLI</text>
+
+  <!-- Query nodes -->
+  <rect x="245" y="380" width="300" height="84" rx="10" fill="#E8F6FC" stroke="#29B5E8" stroke-width="1.3"/>
+  <text x="395" y="410" font-size="12.5" font-weight="600" fill="#0B5E82" text-anchor="middle">Cortex Search  ·  DOCS_SEARCH</text>
+  <text x="395" y="428" font-size="11" fill="#52525B" text-anchor="middle">hybrid: vector + keyword + rerank</text>
+  <text x="395" y="443" font-size="11" fill="#52525B" text-anchor="middle">snowflake-arctic-embed-l-v2.0</text>
+
+  <rect x="665" y="380" width="300" height="84" rx="10" fill="#E8F6FC" stroke="#29B5E8" stroke-width="1.3"/>
+  <text x="815" y="410" font-size="12.5" font-weight="600" fill="#0B5E82" text-anchor="middle">AI_COMPLETE</text>
+  <text x="815" y="428" font-size="11" fill="#52525B" text-anchor="middle">claude-haiku-5-5  ·  temperature 0</text>
+  <text x="815" y="443" font-size="11" fill="#52525B" text-anchor="middle">answers only from sources, cites [n]</text>
+
+  <rect x="1085" y="380" width="296" height="84" rx="10" fill="#FFFFFF" stroke="#29B5E8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="1233" y="410" font-size="12.5" font-weight="600" fill="#0B5E82" text-anchor="middle">LLM judge  ·  evaluation</text>
+  <text x="1233" y="428" font-size="11" fill="#52525B" text-anchor="middle">claude-sonnet-4-5 grades each answer</text>
+  <text x="1233" y="443" font-size="11" fill="#52525B" text-anchor="middle">10 questions  ·  10/10 correct</text>
+
+  <!-- Query arrows -->
+  <line x1="180" y1="410" x2="243" y2="410" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="211" y="402" font-size="10.5" font-weight="600" fill="#3F3F46" text-anchor="middle">question</text>
+  <line x1="545" y1="422" x2="663" y2="422" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="604" y="413" font-size="10.5" font-weight="600" fill="#3F3F46" text-anchor="middle">top 5 chunks</text>
+  <line x1="965" y1="422" x2="1083" y2="422" stroke="#52525B" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="1024" y="413" font-size="10.5" font-weight="600" fill="#3F3F46" text-anchor="middle">offline</text>
+
+  <!-- Answer returns to the client -->
+  <polyline points="815,464 815,510 105,510 105,466" fill="none" stroke="#52525B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="300" y="499" width="420" height="22" rx="6" fill="#F5FAFD"/>
+  <text x="510" y="514" font-size="11" font-weight="600" fill="#3F3F46" text-anchor="middle">answer with [n] markers  ·  app shows only the pages it cites</text>
+
+  <!-- Legend -->
+  <rect x="245" y="572" width="14" height="14" rx="3" fill="#F4F4F5" stroke="#A1A1AA"/>
+  <text x="266" y="583" font-size="11" fill="#52525B">Storage</text>
+  <rect x="335" y="572" width="14" height="14" rx="3" fill="#E8F6FC" stroke="#29B5E8"/>
+  <text x="356" y="583" font-size="11" fill="#52525B">Cortex AI</text>
+  <rect x="435" y="572" width="14" height="14" rx="3" fill="#FFF8EB" stroke="#F59E0B"/>
+  <text x="456" y="583" font-size="11" fill="#52525B">Orchestration</text>
+  <rect x="555" y="572" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#3F3F46"/>
+  <text x="576" y="583" font-size="11" fill="#52525B">Client, outside Snowflake</text>
+</svg>
