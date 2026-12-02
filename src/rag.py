@@ -38,7 +38,7 @@ def complete(conn, model, prompt):
         SELECT AI_COMPLETE(
             model => %s,
             prompt => %s,
-            model_parameters => {'temperature': 0, 'max_tokens': 800}
+            model_parameters => {'temperature': 0, 'max_tokens': 2000}
         )
         """,
         (model, prompt),
